@@ -107,8 +107,13 @@ npm run new -- "Název článku"   # založí rozepsaný článek v src/posts/ (
   vědomě nevykresluje, jinak by každý zápisek dostal nadpis „Poznámka z…".
 - `src/_data/site.yaml` — název, tagline, jazyk, `url`, `palette`, `codeTheme`, `nav`, `social`
   (YAML; zapnuto přes `addDataExtension` + `js-yaml`). `src/_data/fonts.yaml` — písma (`fonts.*`).
-- `src/img/` — logo (`logo.svg` + `logo.png`) a responzivní fotky `background_*.jpg`.
-  Favicon: `src/favicon.svg` (+ `favicon.ico` jako záloha) a apple-touch icon.
+- `src/img/` — logo (`logo.svg` + `logo.png` 256 px) a responzivní fotky `background_*.jpg`.
+  Favicon: `src/favicon.svg` (+ `favicon.ico` 16+32 px jako záloha) a apple-touch icon (180 px).
+  **Logo** = „R_" v JetBrains Mono (krémové R `#efe9dc`, jantarový kurzor `#e0a366`)
+  na indigu `#1d2b45`; písmeno je křivka, písmo netřeba. Zdroj a generátor
+  (`make_r_logos.py`) leží mimo repo v `~/Dokumenty/code/homelab/design/r-logo/`.
+  `logo.svg` a `favicon.svg` jsou kopie zdrojového SVG; PNG přes
+  `rsvg-convert -w N -h N`, ICO přes `magick f16.png f32.png favicon.ico`.
 - `src/apps/` — statické mini-aplikace (kopírují se 1:1), např. `/apps/timer/`, `/apps/password/`,
   `/apps/qr/` (QR kód počítá vendorovaná knihovna `qrcode.js` — kazuhikoarase/qrcode-generator, MIT),
   `/apps/units/` (převodník jednotek), `/apps/wheel/` (losovací kolo a kostky — d4/d6/d8/d12/d20

@@ -394,7 +394,12 @@ je potřeba `pathPrefix` v `eleventy.config.js`.
 - **Ukázkové texty a články** jsou jen výplň — klidně je přepiš nebo smaž.
 - **Každý článek** má nahoře i dole odkaz „← Zpět na blog" — přidává ho šablona
   `post.njk` automaticky, nemusíš ho psát.
-- **Logo a favicon** je písmeno „R" na tmavém pozadí; logo je vektorové (`logo.svg`,
-  písmeno převedené na křivky) s `logo.png` jako zálohou.
+- **Logo a favicon** je „R_" v písmu JetBrains Mono — krémové R a jantarový kurzor
+  na indigovém pozadí. Logo je vektorové (`logo.svg`, písmo převedené na křivky)
+  s `logo.png` jako zálohou. Zdroj i generátor (`make_r_logos.py`) jsou mimo tenhle
+  repozitář, ve složce `homelab/design/r-logo/`. Po změně loga se přegenerují:
+  `rsvg-convert -w 256 -h 256 logo.svg -o logo.png` (stejně tak 180 px pro
+  `apple-touch-icon-precomposed.png`) a favicon z 16 a 32px PNG přes
+  `magick f16.png f32.png favicon.ico`.
 - Soubor `CLAUDE.md` jsou stručné instrukce pro AI asistenta; tahle příručka (`HELP.md`)
   je psaná pro člověka.

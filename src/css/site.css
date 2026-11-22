@@ -2,7 +2,7 @@
    Ryutaro web — vlastní styl
    Rozvržení ve stylu Hyde (pevný boční panel vlevo + obsah vpravo).
    Barvy přepíná Bootstrap 5.3 přes atribut data-bs-theme="light|dark".
-   Paleta vychází z fotky mlžného lesa a loga (slate-teal + šalvějová zeleň).
+   Barvy palety jsou v src/css/palettes/*.css (aktivní vybírá site.yaml → palette).
    ========================================================================= */
 
 /* ---- Písma ----
