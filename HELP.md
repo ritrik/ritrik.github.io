@@ -266,11 +266,11 @@ proměnnými `--font-brand`/`--font-nav` v `site.css`.)
 Barevných **palet** je několik; vybíráš ji jedním slovem v `site.yaml`:
 
 ```yaml
-palette: kamen
+palette: cajovna
 ```
 
-Na výběr (soubory v `src/css/palettes/`): `kamen`, `rez-a-orech`, `espresso-a-med`,
-`indigo`, `mlzna-modra`. Každá paleta drží barvy pro noční i denní režim (CSS proměnné `--ground`,
+Na výběr (soubory v `src/css/palettes/`): `cajovna` (ladí s logem), `kamen`, `rez-a-orech`,
+`espresso-a-med`, `indigo`, `mlzna-modra`. Každá paleta drží barvy pro noční i denní režim (CSS proměnné `--ground`,
 `--content-*`, `--accent`, `--side-*`) a taky barvy **calloutů** `--callout-note` /
 `--callout-tip` / `--callout-warning` (odstíny note/tip/warning, laděné ke každé paletě).
 Vlastní paleta = zkopíruj soubor, uprav proměnné, nastav `palette` na jeho název.

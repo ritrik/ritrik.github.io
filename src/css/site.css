@@ -1013,7 +1013,15 @@ body:has(.content--cover)::before {
      zůstane nedotčené a nesčítá se s průhledností textu. */
   body:has(.content--cover) .sidebar > * {
     opacity: var(--cover-idle);
-    transition: opacity 0.25s ease, color 0.25s ease;
+    transition: opacity 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+  }
+  /* Přechod barvy a stínu i pro vnořené prvky (tagline, text v patičce…).
+     Bez toho by se při odjetí myší barva přepnula skokem dřív, než
+     doběhne zprůhlednění — a bylo by to vidět. :where() drží specificitu
+     na nule, takže prvky s vlastním přechodem (šipka podmenu, rozbalování,
+     ikony v patičce) si ho nechají. */
+  :where(body:has(.content--cover) .sidebar) * {
+    transition: color 0.25s ease, text-shadow 0.25s ease;
   }
   /* Menu se řídí vlastním knoflíkem. Leží uvnitř .sidebar-top, takže se jeho
      průhlednost násobí s --cover-idle (0.55 × 0 = 0) — proto zmizí úplně. */

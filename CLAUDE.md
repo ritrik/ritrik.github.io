@@ -26,6 +26,10 @@ ne do lokální paměti agenta.
 - **Zdroje pravdy pro vzhled:** `src/_data/site.yaml` (paleta, témata Shiki, menu, sociální
   sítě) a `src/_data/fonts.yaml` (písma). Aktuální hodnoty čti odtud, ne ze šablon,
   ne ze `site.css` a ne z popisů v dokumentaci.
+- **Žádné cloudové artefakty:** z tohohle projektu (domácí stroje) nic nepublikuj
+  na claude.ai (nástroj Artifact, Claude Docs ani jiné cloudové služby). Náhledy,
+  návrhy a srovnání dělej lokálně — HTML soubor otevřený v prohlížeči, nebo rovnou
+  na dev serveru (`npm run serve`). Autor to výslovně zakázal.
 
 ## Spuštění
 ```bash
@@ -79,7 +83,8 @@ npm run new -- "Název článku"   # založí rozepsaný článek v src/posts/ (
   (vybírá `site.yaml → palette`). Callout pravidla v `site.css` čtou jen tyhle proměnné
   (s fallbackem). **Rodiny písem** (`--font-headings/--font-text/--font-mono`) taky ne —
   jsou v `fonts.yaml`.
-- `src/css/palettes/*.css` — barevné palety (rez-a-orech, espresso-a-med, indigo, mlzna-modra, kamen),
+- `src/css/palettes/*.css` — barevné palety (cajovna — aktivní, ladí s logem; rez-a-orech, espresso-a-med, indigo,
+  mlzna-modra, kamen),
   včetně barev calloutů note/tip/warning (laděné ke každé paletě);
   aktivní vybírá `site.yaml → palette`. Témata zvýraznění kódu **nemají vlastní soubory** —
   jsou vestavěná v Shiki (65 kusů), vybírají se názvem v `site.yaml → codeTheme`

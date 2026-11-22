@@ -1,0 +1,40 @@
+/* Paleta „Čajovna" — vychází z loga „R_": indigo pozadí, krémové R
+   a jantarový kurzor. Krémová a jantar se propisují do celého webu.
+   Struktura je stejná jako u ostatních palet:
+     :root                    → panel + callouty (stejné v obou režimech)
+     [data-bs-theme="dark"]   → plochy obsahu v tmavém režimu
+     [data-bs-theme="light"]  → plochy obsahu ve světlém režimu */
+
+:root {
+  /* Boční panel — o stupeň tmavší indigo než pozadí loga (#1d2b45),
+     aby logo v panelu nezaniklo a četlo se jako samostatná dlaždice */
+  --side-bg: #0f1624;
+  --side-ink: #efe9dc;
+  --side-soft: #9ea8bb;
+  --side-accent: #e0a366;
+
+  /* Callouty (:::note / :::tip / :::warning) */
+  --callout-note: #6f92bd;
+  --callout-tip: #86a35f;
+  --callout-warning: #d5733f;
+}
+
+[data-bs-theme="dark"] {
+  /* Noc: hlubší indigo než panel, aby se panel od obsahu odlišil */
+  --ground: #0f1522;
+  --content-bg: #151c2c;
+  --content-ink: #ece6d9;
+  --content-soft: #9ba4b6;
+  --rule: rgba(239, 233, 220, 0.09);
+  --accent: #e0a366;
+}
+
+[data-bs-theme="light"] {
+  /* Den: papír do krémova, text indigovým „inkoustem" místo černé */
+  --ground: #ebe5d8;
+  --content-bg: #f8f4ec;
+  --content-ink: #1b2740;
+  --content-soft: #5b6477;
+  --rule: rgba(29, 43, 69, 0.12);
+  --accent: #a35d22;
+}
