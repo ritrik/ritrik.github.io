@@ -5,13 +5,13 @@
 # `spec` musí být v uvozovkách (obsahuje : a @).
 
 google:
-  - name: Manrope
-    spec: "Manrope:wght@400;500;600;700"
+  - name: Space Grotesk
+    spec: "Space+Grotesk:wght@400;500;600;700"
   - name: Inter
     spec: "Inter:ital,wght@0,400;0,600;0,700;1,400"
   - name: JetBrains Mono
     spec: "JetBrains+Mono:ital,wght@0,400;0,700;1,400"
 
-headings: '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+headings: '"Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
 text: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 mono: '"JetBrains Mono", SFMono-Regular, "SF Mono", Menlo, Consolas, ui-monospace, monospace'

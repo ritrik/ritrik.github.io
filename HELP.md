@@ -15,9 +15,10 @@ předem vygenerují hotové HTML stránky do složky `_site/`, a ty se nahrají 
 - **Vzhled:** [Bootstrap 5.3](https://getbootstrap.com/) + vlastní styl ve stylu tématu
   **Hyde** — pevný **tmavý boční panel vlevo**, obsah vpravo, **přepínač den/noc**.
   Na mobilu se panel schová do **burger menu**.
-- **Písma:** [Manrope](https://fonts.google.com/specimen/Manrope) (nadpisy),
-  [Inter](https://fonts.google.com/specimen/Inter) (text),
-  [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (kód) — z Google Fonts.
+- **Písma:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (boční panel,
+  menu, drobné popisky jako datum a štítky, kód),
+  [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (nadpisy),
+  [Inter](https://fonts.google.com/specimen/Inter) (text) — z Google Fonts.
 - **Ikony:** [Bootstrap Icons](https://icons.getbootstrap.com/) (sociální sítě, tlačítka).
 - **Texty stránek:** Markdown (`.md`) a Nunjucks šablony (`.njk`), s rozšířeným
   Markdownem (callouty, obsah, zvýraznění… viz část 6).
@@ -188,12 +189,12 @@ zvlášť v `fonts.yaml` — viz níže). Píše se v **YAML**: jsou povolené k
 bez uvozovek a čárek.
 
 ```yaml
-title: Ryutaro.cz
+title: ryutaro.cz
 tagline: Osobní web
 lang: cs-CZ
 url: https://ryutaro.cz
-codeTheme: gruvbox-dark-medium
-codeThemeLight: gruvbox-light-medium
+codeTheme: dark-plus
+codeThemeLight: dark-plus
 nav:
   - text: Domů
     url: /
@@ -244,15 +245,15 @@ jednom místě se řídí načtení z Google Fonts i dosazení do CSS:
 
 ```yaml
 google:
-  - name: Manrope
-    spec: "Manrope:wght@400;500;600;700"
+  - name: Space Grotesk
+    spec: "Space+Grotesk:wght@400;500;600;700"
   - name: Inter
     spec: "Inter:ital,wght@0,400;0,600;0,700;1,400"
   - name: JetBrains Mono
     spec: "JetBrains+Mono:ital,wght@0,400;0,700;1,400"
-headings: '"Manrope", -apple-system, sans-serif'  # nadpisy
-text: '"Inter", -apple-system, sans-serif'        # běžný text
-mono: '"JetBrains Mono", monospace'               # kód
+headings: '"Space Grotesk", -apple-system, sans-serif'  # nadpisy
+text: '"Inter", -apple-system, sans-serif'              # běžný text
+mono: '"JetBrains Mono", monospace'                     # panel, popisky, kód
 ```
 
 Swap písma = uprav `spec` (dotaz [Google Fonts](https://fonts.google.com/); kvůli `:` a `@`
@@ -271,7 +272,7 @@ palette: cajovna
 
 Na výběr (soubory v `src/css/palettes/`): `cajovna` (ladí s logem), `kamen`, `rez-a-orech`,
 `espresso-a-med`, `indigo`, `mlzna-modra`. Každá paleta drží barvy pro noční i denní režim (CSS proměnné `--ground`,
-`--content-*`, `--accent`, `--side-*`) a taky barvy **calloutů** `--callout-note` /
+`--content-*`, `--accent`, `--side-*`, pozadí bloků kódu `--code-bg`/`--code-ink`) a taky barvy **calloutů** `--callout-note` /
 `--callout-tip` / `--callout-warning` (odstíny note/tip/warning, laděné ke každé paletě).
 Vlastní paleta = zkopíruj soubor, uprav proměnné, nastav `palette` na jeho název.
 
@@ -287,9 +288,15 @@ Bloky kódu se přepínají **spolu se zbytkem webu**, proto se v `site.yaml` na
 dva motivy:
 
 ```yaml
-codeTheme: gruvbox-dark-medium        # noční režim
-codeThemeLight: gruvbox-light-medium  # denní režim
+codeTheme: dark-plus        # noční režim
+codeThemeLight: dark-plus   # denní režim
 ```
+
+Teď je v obou režimech `dark-plus` (barvy z VS Code) — bloky kódu jsou tmavé i na
+světlé stránce. **Pozadí bloku** nebere motiv, ale paleta (`--code-bg`, barva tlačítka
+Kopírovat `--code-ink`), aby blok ladil s webem; paleta, která je nemá, dostane tmavé
+pozadí VS Code. Když nastavíš světlý motiv, nastav v paletě i světlé `--code-bg`.
+Po změně motivu je potřeba **restartovat** `npm run serve` (motiv se načítá při startu).
 
 Na výběr je **65 vestavěných motivů** (seznam na <https://shiki.style/themes>), mimo jiné
 `dracula`, `monokai`, `nord`, `one-dark-pro`, `night-owl`, `material-theme-palenight`,
@@ -394,12 +401,14 @@ je potřeba `pathPrefix` v `eleventy.config.js`.
 - **Ukázkové texty a články** jsou jen výplň — klidně je přepiš nebo smaž.
 - **Každý článek** má nahoře i dole odkaz „← Zpět na blog" — přidává ho šablona
   `post.njk` automaticky, nemusíš ho psát.
-- **Logo a favicon** je „R_" v písmu JetBrains Mono — krémové R a jantarový kurzor
-  na indigovém pozadí. Logo je vektorové (`logo.svg`, písmo převedené na křivky)
-  s `logo.png` jako zálohou. Zdroj i generátor (`make_r_logos.py`) jsou mimo tenhle
-  repozitář, ve složce `homelab/design/r-logo/`. Po změně loga se přegenerují:
-  `rsvg-convert -w 256 -h 256 logo.svg -o logo.png` (stejně tak 180 px pro
-  `apple-touch-icon-precomposed.png`) a favicon z 16 a 32px PNG přes
-  `magick f16.png f32.png favicon.ico`.
+- **Logo a favicon** je „r_" — malé r v písmu JetBrains Mono, krémové r a jantarový
+  kurzor na zaobleném indigovém čtverci. Logo je vektorové (`logo.svg`, písmo převedené
+  na křivky) s `logo.png` jako zálohou. Zdroj i generátor (`make_r3_logos.py`) jsou mimo
+  tenhle repozitář, v homelab repu ve složce `minipi/design/ryutaro-logo/`
+  (`r3-lower-round.svg` = logo i favicon, `r3-lower-square.svg` = ikona pro iPhone).
+  Po změně loga se přegenerují: `rsvg-convert -w 168 -h 168 logo.svg -o logo.png`,
+  180 px ze čtvercové verze pro `apple-touch-icon-precomposed.png` a favicon z 16
+  a 32px PNG přes `magick f16.png f32.png favicon.ico`. Na Macu (bez rsvg/magick) jde
+  totéž přes dočasný Python venv s `resvg-py` + Pillow.
 - Soubor `CLAUDE.md` jsou stručné instrukce pro AI asistenta; tahle příručka (`HELP.md`)
   je psaná pro člověka.

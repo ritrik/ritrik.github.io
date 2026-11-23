@@ -176,14 +176,13 @@
           {% endfor %}
         </div>
 
-        <p class="sidebar-copy">&copy;<span id="year">2026</span> Ryutaro.cz</p>
+        <p class="sidebar-copy">&copy;<span id="year">2026</span> {{ site.title }}</p>
+        {# Kredit jen to podstatné: na čem web stojí a z čeho vychází vzhled (tmavý boční
+           panel podle tématu Hyde). Ostatní (Bootstrap Reboot + Icons, Shiki, Google Fonts)
+           uvádět nemusíme — licence MIT/OFL zmínku na stránce nevyžadují. #}
         <p class="sidebar-credit">
-          Postaveno na <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a>
-          &amp; <a href="https://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap</a>.
-          Ikony <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener">Bootstrap&nbsp;Icons</a>,
-          zvýraznění kódu <a href="https://shiki.style/" target="_blank" rel="noopener">Shiki</a>,
-          vzhled dle tématu <a href="https://github.com/poole/hyde" target="_blank" rel="noopener">Hyde</a>,
-          písma {% for f in fonts.google %}<a href="https://fonts.google.com/specimen/{{ f.name | replace(' ', '+') }}" target="_blank" rel="noopener">{{ f.name | replace(' ', '&nbsp;') | safe }}</a>{% if loop.revindex0 == 1 %} &amp; {% elif not loop.last %}, {% endif %}{% endfor %}.
+          Postaveno na <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a>,
+          vzhled dle <a href="https://github.com/poole/hyde" target="_blank" rel="noopener">Hyde</a>.
         </p>
         <!--p class="sidebar-credit">Vytvořeno s&nbsp;<a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude&nbsp;Code</a> · model Claude&nbsp;Opus&nbsp;4.8</p-->
       </footer>

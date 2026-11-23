@@ -148,7 +148,7 @@ export default function (eleventyConfig) {
     stylesheet: "/feed.xsl",
     metadata: {
       language: "cs",
-      title: "Ryutaro.cz",
+      title: "ryutaro.cz",
       subtitle: "Články a poznámky",
       base: "https://ryutaro.cz/",
       author: { name: "Ryutaro" },

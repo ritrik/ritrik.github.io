@@ -88,7 +88,10 @@ npm run new -- "Název článku"   # založí rozepsaný článek v src/posts/ (
   včetně barev calloutů note/tip/warning (laděné ke každé paletě);
   aktivní vybírá `site.yaml → palette`. Témata zvýraznění kódu **nemají vlastní soubory** —
   jsou vestavěná v Shiki (65 kusů), vybírají se názvem v `site.yaml → codeTheme`
-  (tmavý režim) a `codeThemeLight` (světlý); bloky kódu se přepínají spolu s webem.
+  (tmavý režim) a `codeThemeLight` (světlý). Aktuálně `dark-plus` (VS Code Dark+) v **obou**
+  režimech — bloky kódu jsou tmavé i na světlé stránce. Pozadí bloku nebere motiv, ale paleta
+  (`--code-bg`; `--code-ink` = barva tlačítka Kopírovat); paleta bez nich → `#1e1e1e`/`#d4d4d4`.
+  Změna motivu se projeví až po **restartu** `npm run serve` (highlighter vzniká jednou v configu).
 - `src/js/site.js` — interaktivita webu (den/noc, burger + focus-trap, kopírování kódu, submenu).
 - `src/index.njk` (cover), `src/about.md` (O mně — **Markdown**), `src/nyni.md` („Nyní" —
   čím se autor právě zabývá; datum se bere z front-matter klíče `updated`, nedopočítává se),
@@ -112,13 +115,18 @@ npm run new -- "Název článku"   # založí rozepsaný článek v src/posts/ (
   vědomě nevykresluje, jinak by každý zápisek dostal nadpis „Poznámka z…".
 - `src/_data/site.yaml` — název, tagline, jazyk, `url`, `palette`, `codeTheme`, `nav`, `social`
   (YAML; zapnuto přes `addDataExtension` + `js-yaml`). `src/_data/fonts.yaml` — písma (`fonts.*`).
-- `src/img/` — logo (`logo.svg` + `logo.png` 256 px) a responzivní fotky `background_*.jpg`.
+  Role písem: **JetBrains Mono** = značka, celý boční panel, mobilní lišta, drobné popisky
+  (datum, štítky, podtitulek, odznak Koncept) a kód; **Space Grotesk** = nadpisy v obsahu
+  (i věta na úvodu); **Inter** = běžný text.
+- `src/img/` — logo (`logo.svg` + `logo.png` 168 px) a responzivní fotky `background_*.jpg`.
   Favicon: `src/favicon.svg` (+ `favicon.ico` 16+32 px jako záloha) a apple-touch icon (180 px).
-  **Logo** = „R_" v JetBrains Mono (krémové R `#efe9dc`, jantarový kurzor `#e0a366`)
-  na indigu `#1d2b45`; písmeno je křivka, písmo netřeba. Zdroj a generátor
-  (`make_r_logos.py`) leží mimo repo v `~/Dokumenty/code/homelab/design/r-logo/`.
-  `logo.svg` a `favicon.svg` jsou kopie zdrojového SVG; PNG přes
-  `rsvg-convert -w N -h N`, ICO přes `magick f16.png f32.png favicon.ico`.
+  **Logo** = „r_" (malé r v JetBrains Mono Bold, krémové `#efe9dc`, jantarový kurzor `#e0a366`)
+  na **zaobleném** indigovém čtverci `#1d2b45`; písmeno je křivka, písmo netřeba. Zdroj
+  a generátor (`make_r3_logos.py`) leží mimo repo, v homelab repu ve složce
+  `minipi/design/ryutaro-logo/`: `r3-lower-round.svg` → `logo.svg` + `favicon.svg`
+  (kopie), `r3-lower-square.svg` → apple-touch icon (ostré rohy, iOS si je zaoblí sám).
+  PNG/ICO: `rsvg-convert -w N -h N` + `magick f16.png f32.png favicon.ico`, na Macu
+  dočasný venv s `resvg-py` + Pillow (nic neinstalovat systémově).
 - `src/apps/` — statické mini-aplikace (kopírují se 1:1), např. `/apps/timer/`, `/apps/password/`,
   `/apps/qr/` (QR kód počítá vendorovaná knihovna `qrcode.js` — kazuhikoarase/qrcode-generator, MIT),
   `/apps/units/` (převodník jednotek), `/apps/wheel/` (losovací kolo a kostky — d4/d6/d8/d12/d20
@@ -149,7 +157,7 @@ doménu (`src/CNAME` = `ryutaro.cz`). Pro projektovou stránku
 
 ## Pozn.
 - Z CDN se načítají **Bootstrap Reboot, Bootstrap Icons** (obojí s ručním `integrity`/SRI
-  hashem z jsDelivr) a **Google Fonts** (aktuálně Manrope + Inter + JetBrains Mono, seznam
+  hashem z jsDelivr) a **Google Fonts** (aktuálně Space Grotesk + Inter + JetBrains Mono, seznam
   drží `fonts.yaml`; bez SRI — ta CSS je generovaná per-request, hash by neseděl).
   Vlastní `/js/site.js` dostává v **produkci**
   automaticky generovaný SRI `integrity` (globální data `sriSiteJs` v configu, počítá se

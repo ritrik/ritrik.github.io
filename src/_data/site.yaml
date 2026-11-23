@@ -1,7 +1,7 @@
 # Globální nastavení webu (Eleventy global data → dostupné v šablonách jako `site.*`).
 # Písma jsou zvlášť v fonts.yaml (jako `fonts.*`).
 
-title: Ryutaro.cz
+title: ryutaro.cz
 tagline: Osobní web
 lang: cs-CZ
 url: https://ryutaro.cz
@@ -11,11 +11,12 @@ url: https://ryutaro.cz
 palette: cajovna
 
 # Téma zvýraznění kódu — název motivu ze Shiki (65 vestavěných, viz shiki.style/themes).
-# Bloky kódu se přepínají spolu se zbytkem webu, proto tu jsou dva.
+# Bloky kódu se přepínají spolu se zbytkem webu, proto tu jsou dva (teď oba dark-plus = VS Code).
+# Pozadí bloku dává paleta (--code-bg), ne motiv. Po změně restartuj `npm run serve`.
 # Např.: dracula · monokai · nord · one-dark-pro · night-owl ·
 #        material-theme-palenight · dark-plus · gruvbox-dark-medium
-codeTheme: gruvbox-dark-medium
-codeThemeLight: gruvbox-light-medium
+codeTheme: dark-plus
+codeThemeLight: dark-plus
 
 # Menu v bočním panelu.
 #  - běžná položka:        { text, url }

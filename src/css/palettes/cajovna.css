@@ -17,6 +17,11 @@
   --callout-note: #6f92bd;
   --callout-tip: #86a35f;
   --callout-warning: #d5733f;
+
+  /* Bloky kódu — v obou režimech tmavé (motiv VS Code Dark+, site.yaml → codeTheme),
+     pozadí v tónu panelu. --code-ink = barva tlačítka Kopírovat na tomhle pozadí. */
+  --code-bg: #0f1522;
+  --code-ink: #d4d4d4;
 }
 
 [data-bs-theme="dark"] {
@@ -30,9 +35,10 @@
 }
 
 [data-bs-theme="light"] {
-  /* Den: papír do krémova, text indigovým „inkoustem" místo černé */
-  --ground: #ebe5d8;
-  --content-bg: #f8f4ec;
+  /* Den: neutrální, lehce chladný papír (krémová zůstává jen v logu a panelu),
+     text indigovým „inkoustem" místo černé */
+  --ground: #e3e6ec;
+  --content-bg: #f6f7f9;
   --content-ink: #1b2740;
   --content-soft: #5b6477;
   --rule: rgba(29, 43, 69, 0.12);

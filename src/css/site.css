@@ -10,9 +10,10 @@
    a dosazují se přes <style> v base.njk. Tady se už jen používají. */
 :root {
   /* Role písem — sem stačí sáhnout, když chceš jiné písmo.
-     Ukazují na rodiny --font-headings / --font-text z fonts.yaml. */
-  --font-brand: var(--font-headings); /* hlavní nadpis v panelu „Ryutaro web" */
-  --font-nav: var(--font-text);       /* odkazy v navigaci */
+     Ukazují na rodiny z fonts.yaml. Boční panel je celý v mono (JetBrains Mono),
+     ladí s logem „r_"; text článků zůstává v --font-text. */
+  --font-brand: var(--font-mono); /* hlavní nadpis v panelu „ryutaro.cz" */
+  --font-nav: var(--font-mono);   /* odkazy v navigaci */
 
   /* Barvy bočního panelu (--side-bg / --side-ink / --side-soft / --side-accent) nastavuje
      zvolená paleta v css/palettes/ — panel je tmavý a laděný na paletu (v obou režimech). */
@@ -101,8 +102,8 @@ body {
 }
 .sidebar-brand {
   font-family: var(--font-brand);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   font-size: 1.95rem;
   line-height: 1.1;
   margin: 0.6rem 0 0;
@@ -112,8 +113,9 @@ body {
   text-decoration: none;
 }
 .sidebar-tagline {
+  font-family: var(--font-mono);
   color: var(--side-soft);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   margin: 0.15rem 0 0.5rem;
 }
 .sidebar-nav {
@@ -127,9 +129,9 @@ body {
   color: var(--side-soft);
   text-decoration: none;
   line-height: 1.9;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em; /* mono je samo o sobě široké → menší rozpal než u sans */
 }
 .sidebar-nav-item:hover {
   color: var(--side-ink);
@@ -237,6 +239,7 @@ body {
 /* Patička bočního panelu: sociální sítě + rok + podpis */
 .sidebar-footer {
   margin-top: 1.6rem;
+  font-family: var(--font-mono); /* celý panel je v mono */
 }
 .social {
   display: flex;
@@ -558,12 +561,15 @@ body {
   list-style: none;
 }
 
+/* Drobné popisky (podtitulek stránky, datum, štítky, odznak Koncept) jsou v mono —
+   propojují obsah s bočním panelem. Mono je široké, proto menší rozpal písmen. */
 .page-meta,
 .post-meta {
+  font-family: var(--font-mono);
   color: var(--content-soft);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   margin-bottom: 1.8rem;
 }
 
@@ -644,8 +650,9 @@ body {
 }
 .tag-chip {
   font: inherit;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--content-soft);
   background: transparent;
@@ -673,8 +680,9 @@ body {
   margin: 0.6rem 0 0;
 }
 .post-tag {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--content-soft);
 }
@@ -703,10 +711,11 @@ a.post-tag:hover {
 .draft-badge {
   display: inline-block;
   vertical-align: middle;
+  font-family: var(--font-mono);
   font-size: 0.6em;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: #fff;
   background: #c2683c;
   padding: 0.15em 0.5em;
@@ -793,6 +802,17 @@ a.post-tag:hover {
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
+/* Pozadí bloku kódu bere paleta (--code-bg), ne motiv Shiki — blok pak ladí
+   s plochou obsahu a z motivu se berou jen barvy textu. !important přebíjí inline
+   styl od Shiki; --shiki-dark-bg se přepisuje kvůli tmavému režimu (viz výše).
+   Paleta bez --code-bg dostane tmavé pozadí VS Code (#1e1e1e) — počítá se s tmavým
+   motivem kódu (site.yaml → codeTheme/codeThemeLight = dark-plus). Kdo nastaví světlý
+   motiv, musí v paletě nastavit i světlé --code-bg. */
+.content pre.shiki {
+  background-color: var(--code-bg, #1e1e1e) !important;
+  --shiki-dark-bg: var(--code-bg, #1e1e1e) !important;
+}
+
 /* Čísla řádků — Shiki balí každý řádek do <span class="line"> */
 .content pre code { counter-reset: code-line; }
 .content pre .line::before {
@@ -823,9 +843,9 @@ a.post-tag:hover {
   background: none;
   border: 0;
   padding: 0.15rem;
-  /* Dědí barvu textu stránky — blok kódu se teď přepíná spolu s motivem,
-     takže kontrast sedí v denním i nočním režimu. */
-  color: inherit;
+  /* Barvu dává paleta (--code-ink), protože blok kódu je tmavý i na světlé
+     stránce. Paleta bez --code-ink → světle šedá jako text v VS Code. */
+  color: var(--code-ink, #d4d4d4);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -1130,8 +1150,8 @@ body:has(.content--cover)::before {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-headings);
-  font-weight: 400;
+  font-family: var(--font-mono); /* stejně jako nadpis v bočním panelu */
+  font-weight: 700;
   font-size: 1.3rem;
   line-height: 1;
   color: var(--side-ink);
