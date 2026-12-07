@@ -34,6 +34,6 @@
     "markdown-it-table-of-contents": "^1.2.0",
     "markdown-it-task-lists": "^2.1.1",
     "shiki": "^4.4.2",
-    "terser": "^5.48.0"
+    "terser": "^5.51.4"
   }
 }
